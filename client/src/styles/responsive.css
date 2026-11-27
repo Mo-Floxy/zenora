@@ -1,0 +1,349 @@
+/* ZENORA — responsive behaviour for laptop, tablet and mobile. */
+
+@media (max-width: 1399px) {
+  .hero__side-note {
+    display: none;
+  }
+
+  .search-panel__fields {
+    grid-template-columns: 1.4fr 1fr 1fr 0.9fr 0.85fr auto;
+    gap: 10px;
+  }
+
+  .search-submit {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .desktop-nav,
+  .header-login {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-panel__fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-field--destination {
+    grid-column: span 3;
+  }
+
+  .search-submit {
+    grid-column: span 3;
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.3fr 0.8fr 0.8fr 1.3fr;
+    gap: 34px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    min-height: auto;
+    padding: 140px 0 80px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 9vw, 5.2rem);
+  }
+
+  .why-grid,
+  .newsletter-inner,
+  .about-story {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid {
+    gap: 46px;
+  }
+
+  .experience-grid,
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-card__wrap--featured {
+    grid-column: span 2;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px;
+  }
+
+  .footer-brand {
+    grid-column: span 2;
+  }
+
+  .footer-contact span:last-child {
+    margin-left: 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .section-heading .text-link {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 14px;
+  }
+
+  .site-header {
+    padding: 14px 0;
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    padding: 8px 0;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand__mark svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .brand__name {
+    font-size: 0.9rem;
+  }
+
+  .brand__tagline {
+    font-size: 0.48rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu {
+    padding-top: 96px;
+  }
+
+  .mobile-link {
+    font-size: 1.7rem;
+    padding: 12px 0;
+  }
+
+  .hero {
+    padding: 128px 0 72px;
+  }
+
+  .hero__background {
+    object-position: 60% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 12vw, 4rem);
+  }
+
+  .hero__actions {
+    gap: 10px;
+  }
+
+  .hero__actions .btn {
+    padding: 0.9rem 1.35rem;
+    font-size: 0.8rem;
+  }
+
+  .search-panel {
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+  }
+
+  .search-panel__top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .search-panel__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-field--destination,
+  .search-submit {
+    grid-column: span 2;
+  }
+
+  .search-field--small {
+    grid-column: span 1;
+  }
+
+  .marquee-strip__inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    text-align: center;
+    font-size: 0.62rem;
+  }
+
+  .card-grid,
+  .experience-grid,
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .story-card__wrap--featured {
+    grid-column: auto;
+  }
+
+  .destination-card__body > p {
+    min-height: 0;
+  }
+
+  .why-item {
+    grid-template-columns: 46px 1fr;
+    gap: 14px;
+  }
+
+  .why-item__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .why-item__number {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom__links {
+    margin-left: 0;
+  }
+
+  .newsletter-form__row {
+    flex-wrap: wrap;
+    border-radius: 20px;
+  }
+
+  .newsletter-form__row input {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .newsletter-form__row .btn {
+    width: 100%;
+  }
+
+  .form-note {
+    margin-left: 8px;
+  }
+
+  .about-hero {
+    min-height: 70vh;
+    padding: 132px 0 76px;
+  }
+
+  .about-story__media img {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-page {
+    min-height: 80vh;
+    padding: 140px 0 80px;
+  }
+
+  .stage-page__icon {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-xxl {
+    padding-inline: 18px;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-panel__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .search-field--destination,
+  .search-field--small,
+  .search-submit {
+    grid-column: span 1;
+  }
+
+  .section-heading h2,
+  .newsletter-copy h2 {
+    font-size: 2.35rem;
+  }
+
+  .footer-contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stage-page__actions {
+    flex-direction: column;
+  }
+
+  .stage-page__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
