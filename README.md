@@ -1,5 +1,7 @@
 # ZENORA — Travel Beyond Limits.
 
+**Live preview:** https://zenora-teal.vercel.app · **Source:** https://github.com/Mo-Floxy/zenora
+
 A premium travel discovery and booking platform. React + Vite frontend, Express + MySQL backend,
 Bootstrap 5 and a custom design system built around the exact ZENORA palette.
 
