@@ -96,7 +96,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <motion.div className="hero__background" style={{ y: heroY, scale: heroScale }}>
-          <img src={hero} alt="Northern lights over a quiet alpine landscape" />
+          <img src={hero} alt="Turquoise sea stretching to the horizon" />
         </motion.div>
         <div className="hero__veil" aria-hidden="true" />
         <div className="hero__aurora hero__aurora--one" aria-hidden="true" />
