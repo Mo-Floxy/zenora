@@ -193,4 +193,5 @@ export const demoStories = [
   },
 ]
 
-export const heroImage = photo('1531366936337-7c912a4589a7', 2400)
+// Bundled with the site so the first screen never depends on a remote host.
+export const heroImage = '/hero-background.jpg'

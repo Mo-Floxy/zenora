@@ -9,7 +9,7 @@
   padding: 152px 0 96px;
   overflow: hidden;
   color: var(--cloud);
-  background: var(--navy);
+  background: var(--navy) url('/hero-background.jpg') center 42% / cover no-repeat;
 }
 
 .hero__background {
@@ -31,8 +31,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(7, 27, 44, 0.94) 0%, rgba(7, 27, 44, 0.68) 45%, rgba(7, 27, 44, 0.3) 100%),
-    linear-gradient(0deg, rgba(7, 27, 44, 0.96) 0%, rgba(7, 27, 44, 0.08) 55%, rgba(7, 27, 44, 0.42) 100%);
+    linear-gradient(90deg, rgba(7, 27, 44, 0.92) 0%, rgba(7, 27, 44, 0.55) 45%, rgba(7, 27, 44, 0.18) 100%),
+    linear-gradient(0deg, rgba(7, 27, 44, 0.9) 0%, rgba(7, 27, 44, 0.04) 55%, rgba(7, 27, 44, 0.3) 100%);
 }
 
 .hero__aurora {
