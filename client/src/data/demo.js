@@ -561,4 +561,7 @@ export const hotelDetails = {
 }
 
 // Bundled with the site so the first screen never depends on a remote host.
+export const cityHeroImage = '/hero-background-city.jpg'
+
+// Kept for secondary pages that still use the teal sea imagery.
 export const heroImage = '/hero-background.jpg'

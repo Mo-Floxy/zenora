@@ -10,7 +10,7 @@ import StoryCard from '../components/ui/StoryCard'
 import NewsletterForm from '../components/ui/NewsletterForm'
 import Reveal from '../components/ui/Reveal'
 import { getDestinations, getExperiences, getHeroImage, getStories } from '../services/catalog'
-import { heroImage } from '../data/demo'
+import { cityHeroImage } from '../data/demo'
 
 const whyItems = [
   {
@@ -44,7 +44,7 @@ export default function Home() {
   const [destinations, setDestinations] = useState([])
   const [experiences, setExperiences] = useState([])
   const [stories, setStories] = useState([])
-  const [hero, setHero] = useState(heroImage)
+  const [hero, setHero] = useState(cityHeroImage)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -96,7 +96,7 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <motion.div className="hero__background" style={{ y: heroY, scale: heroScale }}>
-          <img src={hero} alt="Turquoise sea stretching to the horizon" />
+          <img src={hero} alt="City skyline glowing after dark" />
         </motion.div>
         <div className="hero__veil" aria-hidden="true" />
         <div className="hero__aurora hero__aurora--one" aria-hidden="true" />

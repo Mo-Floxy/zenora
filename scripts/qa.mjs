@@ -88,6 +88,10 @@ try {
     '.hero__background img',
     (img) => img.complete && img.naturalWidth > 0,
   )
+  results.checks.heroImageSrc = await page.$eval(
+    '.hero__background img',
+    (img) => new URL(img.src).pathname,
+  )
   results.checks.heroAccentVisible = await page.$eval('.hero h1 em', (el) => {
     const style = getComputedStyle(el)
     return style.webkitBackgroundClip === 'text' && style.color === 'rgba(0, 0, 0, 0)'

@@ -11,6 +11,7 @@ import {
   demoExperiences,
   demoHotels,
   demoStories,
+  cityHeroImage,
   destinationDetails,
   heroImage,
   hotelDetails,
@@ -49,5 +50,5 @@ export async function getStories() {
 }
 
 export async function getHeroImage() {
-  return heroImage
+  return cityHeroImage
 }

@@ -9,7 +9,7 @@
   padding: 152px 0 96px;
   overflow: hidden;
   color: var(--cloud);
-  background: var(--navy) url('/hero-background.jpg') center 42% / cover no-repeat;
+  background: var(--navy) url('/hero-background-city.jpg') center 42% / cover no-repeat;
 }
 
 .hero__background {
