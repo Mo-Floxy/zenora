@@ -3,13 +3,13 @@ import PublicLayout from '../layouts/PublicLayout'
 import Home from '../pages/Home'
 import About from '../pages/About'
 import Explore from '../pages/Explore'
+import DestinationDetail from '../pages/DestinationDetail'
 import StagePage from '../pages/StagePage'
 import NotFound from '../pages/NotFound'
 
 /**
- * Phase 1 registers the full route map so every navigation item works.
- * Feature routes render an honest "arriving in phase X" screen until the
- * corresponding phase implements them.
+ * The full route map keeps every navigation item working. Feature routes still
+ * render an honest "arriving in phase X" screen until their phase is built.
  */
 export default function AppRoutes() {
   return (
@@ -17,30 +17,8 @@ export default function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
         <Route path="explore" element={<Explore />} />
-        <Route
-          path="destinations"
-          element={
-            <StagePage
-              eyebrow="Destination explorer"
-              title="Every corner of the world, one place."
-              description="Search, filter and compare destinations on an interactive map. The explorer is next in line after the foundation you are seeing today."
-              phase="Phase 2"
-              icon="compass"
-            />
-          }
-        />
-        <Route
-          path="destinations/:slug"
-          element={
-            <StagePage
-              eyebrow="Destination guide"
-              title="The full story of a place."
-              description="Detailed guides, attractions, hotels, galleries and local advice will live here."
-              phase="Phase 2"
-              icon="map"
-            />
-          }
-        />
+        <Route path="destinations" element={<Explore />} />
+        <Route path="destinations/:slug" element={<DestinationDetail />} />
         <Route
           path="hotels"
           element={

@@ -1,7 +1,8 @@
 /**
- * Lightweight local QA for Phase 1.
+ * Lightweight local QA for Phases 1-2.
  * Serves the production build, then checks rendering, console errors, the
- * search flow and the mobile menu with a headless Chrome instance.
+ * search flow, destination filters/details and the mobile menu with a
+ * headless Chrome instance.
  *
  * Usage: npm run qa
  */
@@ -108,10 +109,56 @@ try {
   await page.select('#search-rooms', '2')
   await page.click('.search-submit')
   await page.waitForFunction(() => window.location.pathname === '/explore', { timeout: 15000 })
+  await page.waitForSelector('.explorer-results .destination-card', { timeout: 15000 })
   results.checks.searchUrl = page.url().replace(`http://127.0.0.1:${port}`, '')
-  results.checks.searchChips = await page.$$eval('.stage-page__chip', (els) =>
+  results.checks.searchChips = await page.$$eval('.explorer-criteria__chip', (els) =>
     els.map((el) => el.innerText.replace(/\n/g, ': ')),
   )
+  results.checks.searchResults = await page.$$eval('.explorer-results .destination-card h3', (els) =>
+    els.map((el) => el.innerText),
+  )
+  results.checks.explorerHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  )
+  await page.screenshot({ path: path.join(temp, 'zenora-explorer.png') })
+
+  // Explorer filters and destination detail
+  await page.goto(`http://127.0.0.1:${port}/destinations`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  })
+  await page.waitForSelector('.explorer-results .destination-card', { timeout: 30000 })
+  results.checks.explorerInitialResults = await page.$$eval(
+    '.explorer-results .destination-card',
+    (els) => els.length,
+  )
+  await page.select('.explorer-filter--category', 'Beach Escapes')
+  await page.waitForFunction(
+    () => document.querySelectorAll('.explorer-results .destination-card').length === 1,
+    { timeout: 10000 },
+  )
+  results.checks.explorerCategoryResults = await page.$$eval(
+    '.explorer-results .destination-card h3',
+    (els) => els.map((el) => el.innerText),
+  )
+  await page.$eval('.explorer-results .destination-card', (el) => el.click())
+  await page.waitForFunction(() => window.location.pathname === '/destinations/maldives', {
+    timeout: 15000,
+  })
+  await page.waitForSelector('.destination-detail__title', { timeout: 15000 })
+  results.checks.detailTitle = await page.$eval(
+    '.destination-detail__title',
+    (el) => el.innerText,
+  )
+  results.checks.detailHighlights = await page.$$eval('.highlight-list li', (els) => els.length)
+  results.checks.detailGalleryImages = await page.$$eval(
+    '.destination-gallery img',
+    (els) => els.length,
+  )
+  results.checks.detailHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  )
+  await page.screenshot({ path: path.join(temp, 'zenora-detail.png') })
 
   // Mobile menu
   const mobile = await browser.newPage()
@@ -128,7 +175,12 @@ try {
   results.checks.mobileMenuVisible = true
   await mobile.click('#zenora-mobile-menu a[href="/destinations"]')
   await mobile.waitForFunction(() => window.location.pathname === '/destinations', { timeout: 15000 })
+  await mobile.waitForSelector('.explorer-results .destination-card', { timeout: 15000 })
   results.checks.mobileNavigatedTo = new URL(mobile.url()).pathname
+  results.checks.mobileExplorerResults = await mobile.$$eval(
+    '.explorer-results .destination-card',
+    (els) => els.length,
+  )
 
   await browser.close()
 } catch (error) {

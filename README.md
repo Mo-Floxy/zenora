@@ -5,7 +5,7 @@
 A premium travel discovery and booking platform. React + Vite frontend, Express + MySQL backend,
 Bootstrap 5 and a custom design system built around the exact ZENORA palette.
 
-## Current status: Phase 1 complete
+## Current status: Phase 2 complete
 
 Phase 1 delivers the project foundation, brand system, responsive navigation and the complete
 homepage:
@@ -19,6 +19,15 @@ homepage:
 - An Express API skeleton with a health endpoint. REST APIs, JWT auth, MySQL, bookings, maps and
   admin are intentionally **not** implemented yet.
 
+Phase 2 adds the destination explorer and sample destination guides:
+
+- Searchable, filterable and sortable explorer at `/explore` and `/destinations`, preserving the
+  criteria submitted from the homepage.
+- Destination detail pages with overview, highlights, practical facts, photo gallery and related
+  places at `/destinations/:slug`.
+- All browsing still reads clearly-labelled demo content through `client/src/services/catalog.js`;
+  no live availability, inventory or bookings are represented.
+
 > All content in `client/src/data/demo.js` is temporary, clearly-labelled sample content used to
 > design the interface. It is not the application's data source. Phase 4 moves it into MySQL seed
 > scripts and pages read it through `client/src/services/catalog.js`. No live availability,
@@ -29,8 +38,8 @@ homepage:
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Setup, branding, navigation, homepage | ✅ Complete |
-| 2 | Destination explorer + destination details | ⬜ Next |
-| 3 | Hotel discovery + hotel details | ⬜ |
+| 2 | Destination explorer + destination details | ✅ Complete |
+| 3 | Hotel discovery + hotel details | ⬜ Next |
 | 4 | Express REST APIs + MySQL integration | ⬜ |
 | 5 | Authentication + user dashboard | ⬜ |
 | 6 | Booking workflow + payment provider structure | ⬜ |
