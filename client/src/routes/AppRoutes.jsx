@@ -4,6 +4,8 @@ import Home from '../pages/Home'
 import About from '../pages/About'
 import Explore from '../pages/Explore'
 import DestinationDetail from '../pages/DestinationDetail'
+import Hotels from '../pages/Hotels'
+import HotelDetail from '../pages/HotelDetail'
 import StagePage from '../pages/StagePage'
 import NotFound from '../pages/NotFound'
 
@@ -19,30 +21,8 @@ export default function AppRoutes() {
         <Route path="explore" element={<Explore />} />
         <Route path="destinations" element={<Explore />} />
         <Route path="destinations/:slug" element={<DestinationDetail />} />
-        <Route
-          path="hotels"
-          element={
-            <StagePage
-              eyebrow="Stays"
-              title="Stay somewhere extraordinary."
-              description="Hotel discovery with price, rating, amenity, capacity and accommodation filters."
-              phase="Phase 3"
-              icon="bed"
-            />
-          }
-        />
-        <Route
-          path="hotels/:slug"
-          element={
-            <StagePage
-              eyebrow="Stay details"
-              title="Rooms, amenities and availability."
-              description="Individual property pages with room selection and booking options."
-              phase="Phase 3"
-              icon="bed"
-            />
-          }
-        />
+        <Route path="hotels" element={<Hotels />} />
+        <Route path="hotels/:slug" element={<HotelDetail />} />
         <Route
           path="experiences"
           element={

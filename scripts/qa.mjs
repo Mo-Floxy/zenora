@@ -1,8 +1,8 @@
 /**
- * Lightweight local QA for Phases 1-2.
+ * Lightweight local QA for Phases 1-3.
  * Serves the production build, then checks rendering, console errors, the
- * search flow, destination filters/details and the mobile menu with a
- * headless Chrome instance.
+ * search flow, destination/stay filters, detail routes and the mobile menu
+ * with a headless Chrome instance.
  *
  * Usage: npm run qa
  */
@@ -160,6 +160,42 @@ try {
   )
   await page.screenshot({ path: path.join(temp, 'zenora-detail.png') })
 
+  // Stay collection and hotel detail
+  await page.goto(`http://127.0.0.1:${port}/hotels`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  })
+  await page.waitForSelector('.explorer-results .hotel-card', { timeout: 30000 })
+  results.checks.hotelInitialResults = await page.$$eval(
+    '.explorer-results .hotel-card',
+    (els) => els.length,
+  )
+  await page.select('.hotel-filter--destination', 'Maldives')
+  await page.waitForFunction(
+    () => document.querySelectorAll('.explorer-results .hotel-card').length === 1,
+    { timeout: 10000 },
+  )
+  results.checks.hotelDestinationResults = await page.$$eval(
+    '.explorer-results .hotel-card h3',
+    (els) => els.map((el) => el.innerText),
+  )
+  await page.$eval('.explorer-results .hotel-card', (el) => el.click())
+  await page.waitForFunction(() => window.location.pathname === '/hotels/soneva-jani', {
+    timeout: 15000,
+  })
+  await page.waitForSelector('.hotel-detail__title', { timeout: 15000 })
+  results.checks.hotelDetailTitle = await page.$eval(
+    '.hotel-detail__title',
+    (el) => el.innerText,
+  )
+  results.checks.hotelRooms = await page.$$eval('.room-card', (els) => els.length)
+  results.checks.hotelAmenities = await page.$$eval('.amenity-card', (els) => els.length)
+  results.checks.hotelGalleryImages = await page.$$eval('.hotel-gallery img', (els) => els.length)
+  results.checks.hotelHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  )
+  await page.screenshot({ path: path.join(temp, 'zenora-hotel-detail.png') })
+
   // Mobile menu
   const mobile = await browser.newPage()
   watch(mobile)
@@ -180,6 +216,19 @@ try {
   results.checks.mobileExplorerResults = await mobile.$$eval(
     '.explorer-results .destination-card',
     (els) => els.length,
+  )
+
+  await mobile.goto(`http://127.0.0.1:${port}/hotels`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  })
+  await mobile.waitForSelector('.explorer-results .hotel-card', { timeout: 30000 })
+  results.checks.mobileHotelResults = await mobile.$$eval(
+    '.explorer-results .hotel-card',
+    (els) => els.length,
+  )
+  results.checks.mobileHotelOverflow = await mobile.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
   )
 
   await browser.close()
